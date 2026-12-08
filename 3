@@ -1,0 +1,33 @@
+#include <stdio.h>
+
+// Function to swap two integers using call by reference
+void swap(int *a, int *b) {
+    if (a == NULL || b == NULL) {
+        printf("Error: Null pointer passed to swap function.\n");
+        return;
+    }
+    
+    int temp = *a;  // Store value of a
+    *a = *b;        // Assign value of b to a
+    *b = temp;      // Assign stored value to b
+}
+
+int main() {
+    int x, y;
+
+    // Input two integers
+    printf("Enter two integers: ");
+    if (scanf("%d %d", &x, &y) != 2) {
+        printf("Invalid input. Please enter integers only.\n");
+        return 1; // Exit with error code
+    }
+
+    printf("Before swapping: x = %d, y = %d\n", x, y);
+
+    // Swap values using call by reference
+    swap(&x, &y);
+
+    printf("After swapping:  x = %d, y = %d\n", x, y);
+
+    return 0;
+}
